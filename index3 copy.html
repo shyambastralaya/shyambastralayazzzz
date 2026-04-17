@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shyam Bastralaya | Luxury Fashion</title>
+    <style>
+        :root {
+            --lv-black: #000000;
+            --lv-white: #ffffff;
+            --lv-grey: #f6f6f6;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); color: var(--lv-black); overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.9); display: flex;
+            justify-content: space-between; align-items: center;
+            padding: 20px 40px; border-bottom: 1px solid #eee;
+        }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: inherit; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+        .logo { font-size: 24px; font-weight: bold; letter-spacing: 5px; }
+
+        /* Hero Section */
+        .hero {
+            position: relative; height: 100vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            align-items: center; color: var(--lv-white); text-align: center;
+            background: #000; /* Fallback */
+        }
+        .hero-video {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1;
+        }
+        .hero-content { margin-bottom: 60px; z-index: 10; }
+        .hero-title { font-size: 2.5rem; margin-bottom: 20px; font-weight: 300; }
+        .btn-container { display: flex; gap: 15px; }
+        .btn {
+            padding: 12px 30px; border: 1px solid var(--lv-white);
+            background: transparent; color: var(--lv-white);
+            text-transform: uppercase; cursor: pointer; transition: 0.3s;
+        }
+        .btn:hover { background: var(--lv-white); color: var(--lv-black); }
+
+        /* Sections */
+        section { padding: 80px 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { position: relative; overflow: hidden; height: 500px; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <nav id="mainNav">
+        <ul class="nav-links">
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">News</a></li>
+        </ul>
+        <div class="logo">Shyam Bastralaya</div>
+        <ul class="nav-links">
+            <li><a href="#">Search</a></li>
+            <li><a href="#">Wishlist</a></li>
+            <li><a href="#">Cart</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <!-- Replace src with actual campaign video URL -->
+        <video class="hero-video" autoplay muted loop playsinline poster="fallback.jpg">
+            <source src="https://akamaized.net" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1 class="hero-title">Spring-Summer 2024 Collection</h1>
+            <div class="btn-container">
+                <button class="btn">Discover the Collection</button>
+                <button class="btn">Explore the Campaign</button>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="grid">
+            <div class="card"><img src="https://louisvuitton.com" alt="Collection"></div>
+            <div class="card"><img src="https://louisvuitton.com" alt="Collection"></div>
+            <div class="card"><img src="https://louisvuitton.com" alt="Collection"></div>
+        </div>
+    </section>
+
+    <script>
+        // Minimal Scroll Interaction
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255,255,255,1)';
+                nav.style.padding = '15px 40px';
+            } else {
+                nav.style.background = 'rgba(255,255,255,0.9)';
+                nav.style.padding = '20px 40px';
+            }
+        });
+
+        // Basic Click Handling
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Redirecting to the collection...');
+            });
+        });
+    </script>
+</body>
+</html>
